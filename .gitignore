@@ -32,6 +32,11 @@ data/
 *.sqlite
 *.sqlite3
 
+# Generated config + process state (not sources)
+proxy.pid
+*.bak.*
+stack/config.json.*.json
+
 # Editors / OS
 .vscode/
 .idea/
