@@ -188,6 +188,8 @@ bash "$ROOT_DIR/scripts/setup.sh" "${SETUP_ARGS[@]}"
 API_KEY="$(env_get OPENCODE2API_SERVER_KEYS local-test-key)"
 API_PORT="$(env_get LISTEN_PORT 8080)"
 WEBUI_PORT="$(env_get WEBUI_PORT 8081)"
+WEBUI_USER="$(env_get WEBUI_USERNAME admin)"
+WEBUI_PASS="$(env_get WEBUI_PASSWORD '')"
 
 step "Starting the gateway"
 ( cd "$STACK_DIR" && "${DOCKER[@]}" compose up -d )
@@ -217,7 +219,7 @@ $(printf '\033[1;32mDone. The gateway is local only.\033[0m')
 
   API        http://127.0.0.1:${API_PORT}/v1
   API key    ${API_KEY}
-  Dashboard  http://127.0.0.1:${WEBUI_PORT}
+  Dashboard  http://127.0.0.1:${WEBUI_PORT}  (${WEBUI_USER} / ${WEBUI_PASS:-see stack/config.json})
   Logs       cd ${STACK_DIR} && ${DOCKER[*]} compose logs -f opencode-engine
   Stop       cd ${STACK_DIR} && ${DOCKER[*]} compose down
   Update     cd ${ROOT_DIR} && git pull && ${DOCKER[*]} compose -f stack/docker-compose.yml up -d

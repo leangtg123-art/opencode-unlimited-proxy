@@ -49,7 +49,7 @@ On a phone? Docker does not run inside Termux. Use [opencode-termux-unlimited](h
 | What | Where |
 |---|---|
 | OpenAI-compatible API | `http://127.0.0.1:8080/v1` |
-| Web dashboard | `http://127.0.0.1:8081` |
+| Web dashboard | `http://127.0.0.1:8081`, login `admin` with the password the installer prints |
 | Engine | `ghcr.io/jasonxu114514/opencode2api:v1.4.5` |
 | Models | whatever `curl -s http://127.0.0.1:8080/v1/models -H "Authorization: Bearer local-test-key"` returns today |
 

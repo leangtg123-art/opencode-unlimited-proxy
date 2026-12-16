@@ -40,6 +40,7 @@ services:
         fi
         if [ -n "$$WEBUI_PASSWORD" ]; then
           sed -i "s|\"password\": \"changeme-changeme\"|\"password\": \"$$WEBUI_PASSWORD\"|" /tmp/config.json
+          sed -i "s|\"password_hash\": \"[^\"]*\"|\"password\": \"$$WEBUI_PASSWORD\"|" /tmp/config.json
         fi
         if [ -n "$$LISTEN_PORT" ]; then
           sed -i "s|\"127.0.0.1:8080\"|\"127.0.0.1:$$LISTEN_PORT\"|" /tmp/config.json
